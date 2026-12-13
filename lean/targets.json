@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261213-234551-8EDE-IrrationalityOfFibonacciReciprocalsWithUniformRatioGaps",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "04e91f37f12da90f2427a7aea8a407cbbefffcdedd1e0c6ae93fd67e53dd3bdc",
+      "source": {
+        "revision": "b91971a4385b56ed65090fb3f549b50d82bd8efb",
+        "path": "README.md",
+        "sha256": "408b95a4bcd84e1aea16dafd3115740ff0338ecf16fdf0b418199401b5bbb600",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Chapter 7, Irrationality and Transcendence, printed p. 65 (PDF p. 61), the question about the ratio of successive indices, in the first paragraph",
+        "prior_credit": "C. Badea proved the range of ratios bounded below by two. Khoa D. Nguyen proved transcendence when the lower bound is strictly greater than two. Colin Snyder’s public Starfleet Math Lean proof claim covers the full range above one. The fixed copy is in Will Blair’s lean-proofs repository."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $F_0=0$, $F_1=1$ and $F_{m+2}=F_{m+1}+F_m$ for all integers $m\\ge 0$. Let $n_1<n_2<\\cdots$ be positive integers and suppose that some real constant $c>1$ satisfies $n_{k+1}/n_k\\ge c$ for every $k\\ge 1$. Must the sum $\\sum_{k=1}^{\\infty}\\frac{1}{F_{n_k}}$ be irrational?",
+          "title": "Erdős and Graham’s question on Fibonacci reciprocal sums with a uniform gap in index ratios",
+          "value": "The statement captures exactly when the authors asked whether multiplicative growth of the indices forces irrationality. It gives a common target for the full formal proof and for comparison with the earlier results on faster growth."
+        },
+        "zh": {
+          "statement": "设 $F_0=0$、$F_1=1$，并且对每个整数 $m\\ge 0$ 有 $F_{m+2}=F_{m+1}+F_m$。设 $n_1<n_2<\\cdots$ 为正整数，并且存在实常数 $c>1$，使每个 $k\\ge 1$ 都满足 $n_{k+1}/n_k\\ge c$。级数 $\\sum_{k=1}^{\\infty}\\frac{1}{F_{n_k}}$ 的和一定是无理数吗？",
+          "title": "Erdős 和 Graham 关于具有统一下标比值下界的斐波那契数倒数和的问题",
+          "value": "该命题完整保留了原问中的下标增长条件，可以直接核对覆盖全部比值范围的形式证明，也可以对照早期对增长更快情形的结果。"
+        }
+      }
+    }
+  }
 }
