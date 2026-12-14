@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$F_0=0$, $F_1=1$ and $F_{m+2}=F_{m+1}+F_m$ for all integers $m\\ge 0$",
+      "id": "fibonacci",
+      "lean_fragment": "Nat.fib (n k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n_1<n_2<\\cdots$ be positive integers",
+      "id": "positive-indices",
+      "lean_fragment": "∀ (n : ℕ → ℕ), (∀ k : ℕ, 0 < n k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "下标是严格递增的无限正整数列。",
+      "id": "strict-growth",
+      "lean_fragment": "StrictMono n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "存在实常数 $c>1$，使每个 $k\\ge 1$ 都满足 $n_{k+1}/n_k\\ge c$",
+      "id": "uniform-ratio",
+      "lean_fragment": "(∃ c : ℝ, 1 < c ∧ ∀ k : ℕ, c ≤ (n (k + 1) : ℝ) / (n k : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sum_{k=1}^{\\infty}\\frac{1}{F_{n_k}}$",
+      "id": "reciprocal-series",
+      "lean_fragment": "∑' k : ℕ, (Nat.fib (n k) : ℝ)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "级数 $\\sum_{k=1}^{\\infty}\\frac{1}{F_{n_k}}$ 的和一定是无理数吗？",
+      "id": "irrationality",
+      "lean_fragment": "Irrational (∑' k : ℕ, (Nat.fib (n k) : ℝ)⁻¹)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c74543742eceeb4f0385222acb4696ae15a06591",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition fixes a positive strictly increasing sequence of indices, a uniform real lower bound on consecutive ratios and the real sum of the corresponding reciprocals. This gives the portal a target for checking either a proof of irrationality for every eligible sequence or an eligible sequence with a rational sum.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. C. Badea proved irrationality for ratios bounded below by two. Khoa D. Nguyen proved transcendence for a uniform lower bound greater than two. Colin Snyder published a Lean proof covering the full question through Starfleet Math. Will Blair’s repository preserves the cited copy.",
+      "motivation": "Erdős and Graham asked how multiplying the indices by at least a fixed factor greater than one affects the arithmetic of the sum of the corresponding Fibonacci reciprocals.",
+      "statement": "Let $F_0=0$, $F_1=1$ and $F_{m+2}=F_{m+1}+F_m$ for all integers $m\\ge 0$. Let $n_1<n_2<\\cdots$ be positive integers and suppose that some real constant $c>1$ satisfies $n_{k+1}/n_k\\ge c$ for every $k\\ge 1$. Must the sum $\\sum_{k=1}^{\\infty}\\frac{1}{F_{n_k}}$ be irrational?",
+      "title": "Erdős and Graham’s question on Fibonacci reciprocal sums with a uniform gap in index ratios"
+    },
+    "zh": {
+      "contribution": "Lean 命题固定了严格递增的正整数下标列、相邻下标比值的统一实数下界和倒数级数的实数和。本站可据此核对所有合格序列的无理性证明，或核对级数和为有理数的合格反例。",
+      "credit": "Paul Erdős 和 Ronald L. Graham 在 1980 年的专著中提出此问。C. Badea 证明了相邻比值至少为二时的无理性。Khoa D. Nguyen 证明了统一下界严格大于二时的超越性。Colin Snyder 经 Starfleet Math 公开了完整首问的 Lean 证明，所引副本由 Will Blair 的仓库保存。",
+      "motivation": "Erdős 和 Graham 问，相邻下标的比值若都有同一个严格大于一的下界，对应斐波那契数的倒数和是否一定为无理数。",
+      "statement": "设 $F_0=0$、$F_1=1$，并且对每个整数 $m\\ge 0$ 有 $F_{m+2}=F_{m+1}+F_m$。设 $n_1<n_2<\\cdots$ 为正整数，并且存在实常数 $c>1$，使每个 $k\\ge 1$ 都满足 $n_{k+1}/n_k\\ge c$。级数 $\\sum_{k=1}^{\\infty}\\frac{1}{F_{n_k}}$ 的和一定是无理数吗？",
+      "title": "Erdős 和 Graham 关于具有统一下标比值下界的斐波那契数倒数和的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-234551-8EDE-IrrationalityOfFibonacciReciprocalsWithUniformRatioGaps",
+  "review_scope": {
+    "boundary_cases": "相邻比值可达到下界，下界严格大于一。首项可取下标一，Fibonacci 的前两个正下标允许同值。",
+    "correspondence": {
+      "conclusion": "闭合命题断言每条合格序列的实数倒数和无理。其否定给出一个合格且和有理的反例。",
+      "correspondence": "固定稿和管理回读的双语题面与假设逐字段相等。Lean 的序列全称、实数下界存在及逐位置全称依次对应两种语言。",
+      "definitions": "Mathlib 的 Nat.fib 与原书的两个初值和递推一致。Lean 以零为首个序列位置，对原问从一开始的位置作平移。",
+      "hypotheses": "同一个正下标无限递增序列需有一个严格大于一的实数下界，对每个相邻实数比值同时成立。",
+      "reviewer": "site-review-Za4lV3Lgz4mz3qG19pT8SDpsn17QNSZl71scV1v49c8",
+      "scope": "涵盖原书 E267 首问的全部下界范围。随后关于下标与位置之比趋于无穷的提问，以及全体正下标倒数和的提问，在同段各自独立。",
+      "source_statement": "1980 年专著第 7 章，印刷第 64 页的 Fibonacci 定义和印刷第 65 页首段关于统一下标比值下界的第一问。"
+    },
+    "dependencies": "冻结文件只导入 Mathlib。外部封装的两项定义可直接展开核对，完整证明来自固定镜像中的 Research.Solution。",
+    "domains": "序列位置和下标值都用自然数，逐项正性约束下标值。下界、相邻比值、倒数和级数的和均在实数域内。",
+    "nonvacuity": "从下标一开始反复翻倍是一个合格例。所有合格子列的 Fibonacci 倒数均收敛，因为下标至少线性递增，Fibonacci 值隔两项至少翻倍。",
+    "preparer": "site-publication-c74543742eceeb4f0385222acb4696ae15a06591",
+    "reviewer": "site-review-Za4lV3Lgz4mz3qG19pT8SDpsn17QNSZl71scV1v49c8",
+    "source_sha256": "42fa260050b9694a0560102fd9df976a62aa08a696703d66b8ea92996c1df34e",
+    "target_digest": "04e91f37f12da90f2427a7aea8a407cbbefffcdedd1e0c6ae93fd67e53dd3bdc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Chapter 7, Irrationality and Transcendence, printed p. 65 (PDF p. 61), the question about the ratio of successive indices, in the first paragraph",
+    "path": "README.md",
+    "prior_credit": "C. Badea proved the range of ratios bounded below by two. Khoa D. Nguyen proved transcendence when the lower bound is strictly greater than two. Colin Snyder’s public Starfleet Math Lean proof claim covers the full range above one. The fixed copy is in Will Blair’s lean-proofs repository.",
+    "revision": "c74543742eceeb4f0385222acb4696ae15a06591",
+    "sha256": "42fa260050b9694a0560102fd9df976a62aa08a696703d66b8ea92996c1df34e"
+  },
+  "source_digest": "42fa260050b9694a0560102fd9df976a62aa08a696703d66b8ea92996c1df34e",
+  "sources": {
+    "README.md": {
+      "sha256": "42fa260050b9694a0560102fd9df976a62aa08a696703d66b8ea92996c1df34e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (n : ℕ → ℕ), (∀ k : ℕ, 0 < n k) → StrictMono n →\n  (∃ c : ℝ, 1 < c ∧ ∀ k : ℕ, c ≤ (n (k + 1) : ℝ) / (n k : ℝ)) →\n  Irrational (∑' k : ℕ, (Nat.fib (n k) : ℝ)⁻¹)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "04e91f37f12da90f2427a7aea8a407cbbefffcdedd1e0c6ae93fd67e53dd3bdc"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "下标零的 Fibonacci 值为零。下标一、二的值均为一，两者都是合法分母。",
+      "clause": "fibonacci",
+      "conclusion": "由递推唯一性，各位置的 Nat.fib (n k) 与两种题面同一位置的 Fibonacci 值相等。",
+      "definitions": "原书第 64 页给出零、一两个初值。Mathlib 的 fib_zero、fib_one 和 fib_add_two 给出相同初值及递推，加数顺序由交换律对应。",
+      "dependencies": "Nat.fib 由 Mathlib 提供。对下标归纳，初值和二阶递推足以确定目标中使用的每个自然数值。",
+      "hypotheses": "递推允许 m 等于零。取样时所有下标大于零，结合递推可得每个取样值为正。",
+      "nonvacuity": "下标取一、二、四、八依次翻倍，满足完整前提，前两个分母确实均为一。",
+      "quantifiers": "递推对每个非负整数 m 成立。Nat.fib 的定义域恰是这些下标，在目标中按每个位置的 n k 取值。",
+      "scope_and_credit": "Fibonacci 约定来自 Erdős 和 Graham 的印刷第 64 页。Snyder 的封装与主定理沿用同一个 Nat.fib。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 允许位置零以代表原问的第一项。该位置的下标可为一，下标零仍被逐点前提排除。",
+      "clause": "positive-indices",
+      "conclusion": "正性排除相邻比值和 Fibonacci 倒数中的零分母，保证这两类表达式具有原文含义。",
+      "definitions": "把原文位置 k 加一的下标写为 Lean 的 n k。自然数值带正性恰对应原文的正整数下标。",
+      "dependencies": "自然数到实数的转换保持严格正性。Snyder 的 Basic 第 36 行也明确从 hpos 得到实数分母正性。",
+      "hypotheses": "每个下标都受严格正性约束，同时还要满足严格递增和存在统一比值下界这两个前提。",
+      "nonvacuity": "令 n k 为二的 k 次幂，则首项等于一，其他项均为正，且所有相邻比值等于二。",
+      "quantifiers": "外层的 n 遍历所有无限自然数列。内层逐个自然数位置 k 施加正性条件，从 k 等于零起生效。",
+      "scope_and_credit": "原书以正下标定义无穷倒数选和。Badea 的问题 B、Nguyen 的定理 1.2 与 Snyder 的 hpos 均明确使用逐项正性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同一个下标重复时无法满足 StrictMono。Fibonacci 值在下标一和二都为一，仍可先后取到。",
+      "clause": "strict-growth",
+      "conclusion": "原问的取样顺序一直保持增长。严格增长还给出 n k 至少为 k 加一，可用来控制级数尾部。",
+      "definitions": "整个自然数定义域表示无限序列，严格单调约束的是下标函数以自然数取值时的顺序。",
+      "dependencies": "自然数严格序的传递性把相邻位置的严格增长延伸到任意两个位置。Snyder 的 hmono 直接接受同一定义。",
+      "hypotheses": "严格递增、逐项为正、统一比值下界三者共同约束同一个 n，合取前提在目标中写成连续蕴涵。",
+      "nonvacuity": "每项是前项两倍的序列处处严格增加，并且展示了比值下界可以逐项取等号。",
+      "quantifiers": "StrictMono 检查任意两个位置的先后顺序。原文写出的连续严格不等式经传递覆盖所有有序位置对。",
+      "scope_and_credit": "Erdős 和 Graham 用显式的严格不等式列出下标顺序。Snyder 保留这一前提，范围与冻结目标一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许比值恰好等于 c。只以一作为下界未达到条件。即使每个比值分别大于一，也可能趋向一而缺少统一间隔。",
+      "clause": "uniform-ratio",
+      "conclusion": "任意拥有一个这样的见证的序列均须满足无理性。Snyder 的定理接受见证的完整区间。",
+      "definitions": "两个下标都先转为实数再作除法。Lean 将下界放在小于等于号左侧，与原题的大于等于号同向。",
+      "dependencies": "Snyder 的封装以正实分母应用 le_div_iff₀，将商的不等式转换为同向的乘法不等式，随后传给主定理。",
+      "hypotheses": "下界 c 本身严格大于一，并且一开始就对每个相邻比值成立。所有比值分母都由正性前提保证大于零。",
+      "nonvacuity": "取首项一，后项取前项的一点五倍向上取整。前三项是一、二、三。所有比值至少为一点五，第三项除以第二项正好是一点五，因此没有统一下界二。",
+      "quantifiers": "先全称选 n，再存在选可随 n 改变的 c，最后对每一对相邻位置检查同一个 c。Lean 的位置零对应原问位置一。",
+      "scope_and_credit": "Badea 已覆盖至少为二，Nguyen 在严格大于二时给出超越性。Snyder 涵盖上述以及统一下界介于一和二之间的范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "起点平移仍包括首项，所有分母有限且非零。实际收敛保证这里的 tsum 是级数的极限。",
+      "clause": "reciprocal-series",
+      "conclusion": "第 k 项不超过二的负指数幂，指数绝对值是把 k 减一除以二后向下取整。每两个连续上界项的一组比前一组减半，故几何比较保证 tsum 等于通常的级数和。",
+      "definitions": "将正的 Fibonacci 数转为实数后取逆元，tsum 取这些实数项形成的无穷和。",
+      "dependencies": "用 Nat.fib 的递推可得 F_{m+2} 至少为两倍 F_m，m 从一开始。结合下标增长即可使用几何级数比较。",
+      "hypotheses": "逐项正且严格递增给出从一计数的 nₖ 至少为 k。Fibonacci 值在正下标上单调，且每隔两项至少翻倍。",
+      "nonvacuity": "翻倍取样时首两项都等于一，后续项为正并受几何上界控制，因而得到实际有限的正实数。",
+      "quantifiers": "原式按从一开始的所有位置求和，Lean 遍历全部自然数位置。两者用 k 与 k 加一的对应逐项相同。",
+      "scope_and_credit": "本式只求和指定的子列，正对应印刷第 65 页第一问。Snyder 的 reciprocalFibSeries 展开后按同一子列取和。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无理性允许代数无理数。统一间隔条件限定当前命题，原书下一问每项下标除以位置趋于无穷有更宽的适用范围。",
+      "clause": "irrationality",
+      "conclusion": "目标极性为正，整体证明回答原问肯定。Snyder 的声明直接给出相同极性的 Irrational。",
+      "definitions": "Mathlib 将 Irrational 定义为实数落在有理数向实数的强制转换的像之外。这正是双语题面所问的性质。",
+      "dependencies": "外部封装展开 HasRatioGap 和 reciprocalFibSeries 后即获得目标的前提与项。外部历史验证与本题仓验收分别用各自的固定回执。",
+      "hypotheses": "目标在同一个序列的正性、严格递增及存在统一比值下界成立时，才对它的实数和施加结论。",
+      "nonvacuity": "翻倍序列给出实际合格对象。平方下标序列说明相邻比值趋一的序列可满足下一问的增长条件。",
+      "quantifiers": "结论对每个合格序列成立才给出肯定回答。其经典否定等价于存在一个满足全部前提且和为有理数的序列。",
+      "scope_and_credit": "Erdős 和 Graham 提出首问。Snyder 证明了整个首问的无理性，并为 2026 年的完整外部解答记名。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "226cae23e9f8fd4c3e6de47711e5a749a368d90670e60b31c059ca928d6708c3",
+  "repository": "lean4human/L4H-20261213-234551-8EDE-IrrationalityOfFibonacciReciprocalsWithUniformRatioGaps",
+  "reviewer_operation": "site-review-Za4lV3Lgz4mz3qG19pT8SDpsn17QNSZl71scV1v49c8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原书印刷第 64 页固定 Fibonacci 初值和递推，印刷第 65 页首个提问要求同一序列的所有相邻比值共享一个严格大于一的下界，并问所选 Fibonacci 倒数的实数无穷和是否无理。双语稿和 Lean 按相同顺序量化序列、下界和位置，并保留逐项正性及严格递增。位置平移保留首项和所有分母，几何比较保证实际收敛。Snyder 的固定声明正向证明同一命题。原段另外两个提问有不同的取样范围。第 4 版类型修订已有管理原件和书目支持。",
+  "source_digest": "42fa260050b9694a0560102fd9df976a62aa08a696703d66b8ea92996c1df34e",
+  "target_id": "proposition"
+}
